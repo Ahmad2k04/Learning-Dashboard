@@ -1,20 +1,16 @@
-import { createClient } from "@/lib/supabase";
 
-export default async function DashboardPage() {
-  const supabase = createClient();
+import { createClient } from "@/lib/supabase-server";
+
+export default async function Page() {
+  const supabase = await createClient();
 
   const { data } = await supabase.from("courses").select("*");
 
   return (
     <div style={{ color: "white", padding: "20px" }}>
-      <h1>Dashboard</h1>
+      <h1>Dashboard Data</h1>
 
-      {data?.map((course: any) => (
-        <div key={course.id}>
-          <h2>{course.title}</h2>
-          <p>{course.progress}% Complete</p>
-        </div>
-      ))}
+      <pre>{JSON.stringify(data, null, 2)}</pre>
     </div>
   );
 }
