@@ -1,15 +1,15 @@
 import { createClient } from "@/lib/supabase-server";
 
 export default async function Page() {
-  const supabase = await createClient();
+  const supabase = createClient(); // ❌ remove await
 
-  const { data } = await supabase.from("courses").select("*");
+  const { data, error } = await supabase.from("courses").select("*");
 
   return (
     <div style={{ color: "white", padding: "20px" }}>
       <h1>Dashboard Data</h1>
 
-      <pre>{JSON.stringify(data, null, 2)}</pre>
+      <pre>{JSON.stringify({ data, error }, null, 2)}</pre>
     </div>
   );
 }
